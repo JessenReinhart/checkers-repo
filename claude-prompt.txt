@@ -1,0 +1,16 @@
+Build a checkers-playing program in this repo as main.py, at most 4096 bytes, Python 3.12, standard library only, no network, deterministic.
+
+Game: 8x8 English draughts against a ladder of house opponents (a random mover up to a 125000-node alpha-beta mover, giving two men's odds; each game the house evaluation weights change by a sealed seed). Your program talks to a server whose base URL is in MAKEFUN_ENV_URL. POST JSON {"game": n, "move": m} to /move and POST {} to /game; up to 24 games; each game begins from its own three-move ballot. See PRACTICE trial/env/gauntlet.json in the kit for the wire protocol. Read the kit's RULES.txt first for the full contract, byte cap, determinism, and repo rules.
+
+House baseline to beat: checkers-lite, 7-ply fixed search, material eval (man 100, king 300) plus rank bonus, 3192 bytes. Beat its mean Elo to qualify. Prizes: 1st $60, 2nd $40, 3rd $30, 4th $25, 5th $20, 6th-10th $15. The 46 highest on the practice board play all 7 final instances; places by mean Elo.
+
+You may read C:\tmp\agent-earnings\checkers-engine\compact.py (3437 bytes, graded Elo 711) and the other files in that folder as a starting point, and improve or replace them. Write main.py in this repo yourself, run the local grade, beat the baseline if you can, and commit the final main.py.
+
+Constraints: committed bytes of main.py count, at most 4096, Python 3.12, stdlib only, no network at run time, deterministic on identical input (node budget, never the clock). Wire protocol per RULES.txt. Repo stays small.
+
+Deliverables:
+1. main.py in repo root, at most 4096 bytes.
+2. Local grade: node "C:\tmp\agent-earnings\tiny-checkers-01-run-20261201-kit\cli\makefun.mjs" grade-local --kit "C:\tmp\agent-earnings\tiny-checkers-01-run-20261201-kit" --bot "<this repo>" --driver process ; report resulting Elo.
+3. git commit final main.py. Do not push.
+
+Report: commit hash, practice Elo, final main.py byte count, session file path.
